@@ -14,6 +14,7 @@
     <link rel="stylesheet" href="./assets/css/showcase.css">
     <script src="./assets/js/flock-background.js" defer></script>
     <script src="./assets/js/carousel-preview.js" defer></script>
+    <script type="module" src="./assets/js/selfdriving.bundle.js"></script>
 </head>
 <body>
 <canvas id="heading-flock" aria-hidden="true"></canvas>
@@ -21,37 +22,64 @@
     <div class="showcase-layout mt-4">
         <div class="showcase-panel text-center text-lg-start">
             <h2 class="h4 fw-light mb-0">Hi, I'm Jimmy and these are some of my eye candy adventures
-                made with Go and Rust!</h2>
+                made with Go, Rust, and JavaScript!</h2>
             <hr class="mt-2 mb-5">
             <div class="showcase-carousel-slot" data-flock-obstacle>
-                <div id="carouselExampleIndicators" class="carousel slide" data-bs-ride="carousel">
+                <div id="carouselExampleIndicators" class="carousel slide">
                     <div class="carousel-indicators">
-                        <button type="button" data-bs-target="#indicator" data-bs-slide-to="0" class="active" aria-current="true"
-                                aria-label="Slide 1"></button>
-                        <button type="button" data-bs-target="#indicator" data-bs-slide-to="1" aria-label="Slide 1"></button>
-                        <button type="button" data-bs-target="#indicator" data-bs-slide-to="2" aria-label="Slide 2"></button>
-                        <button type="button" data-bs-target="#indicator" data-bs-slide-to="3" aria-label="Slide 3"></button>
-                        <button type="button" data-bs-target="#indicator" data-bs-slide-to="4" aria-label="Slide 4"></button>
-                        <button type="button" data-bs-target="#indicator" data-bs-slide-to="5" aria-label="Slide 5"></button>
-                        <button type="button" data-bs-target="#indicator" data-bs-slide-to="6" aria-label="Slide 6"></button>
-                        <button type="button" data-bs-target="#indicator" data-bs-slide-to="7" aria-label="Slide 7"></button>
-                        <button type="button" data-bs-target="#indicator" data-bs-slide-to="8" aria-label="Slide 8"></button>
+                        <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="0"
+                                class="active" aria-current="true" aria-label="Selfdriving"></button>
+                        <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="1"
+                                aria-label="WPhysics"></button>
+                        <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="2"
+                                aria-label="ASCII Runner"></button>
+                        <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="3" aria-label="Slide 4"></button>
+                        <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="4" aria-label="Slide 5"></button>
+                        <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="5" aria-label="Slide 6"></button>
+                        <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="6" aria-label="Slide 7"></button>
+                        <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="7" aria-label="Slide 8"></button>
+                        <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="8" aria-label="Slide 9"></button>
+                        <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="9" aria-label="Slide 10"></button>
                     </div>
 
                     <div class="carousel-inner">
-                        <div class="carousel-item active bg-white" data-bs-interval="15000" keyboard="false">
+                        <div class="carousel-item active selfdriving-slide" data-bs-interval="15000">
+                            <section class="selfdriving-demo" aria-labelledby="selfdriving-title">
+                                <header class="selfdriving-header">
+                                    <h3 id="selfdriving-title">Self Driving!t</h3>
+                                    <span id="selfdriving-stats">Laps: 0 | Last: -- | 0 px/s</span>
+                                </header>
+                                <canvas id="selfdriving-canvas" width="900" height="510"
+                                        aria-label="Top-down view of the oval circuit" aria-describedby="selfdriving-placement">
+                                    Selfdriving requires a browser with Canvas 2D support.
+                                </canvas>
+                                <footer class="selfdriving-footer">
+                                    <div class="selfdriving-controls">
+                                        <div class="selfdriving-actions">
+                                            <button type="button" id="selfdriving-pause" class="btn btn-sm btn-outline-light">Pause</button>
+                                            <button type="button" id="selfdriving-reset" class="btn btn-sm btn-outline-light">Reset</button>
+                                        </div>
+                                        <fieldset class="selfdriving-mode">
+                                            <legend class="visually-hidden">Obstacle behavior</legend>
+                                            <span aria-hidden="true">Obstacles:</span>
+                                            <label><input type="radio" name="selfdriving-mode" value="stop" checked> Stop</label>
+                                            <label><input type="radio" name="selfdriving-mode" value="go-around"> Go Around</label>
+                                        </fieldset>
+                                    </div>
+                                    <p id="selfdriving-status" role="status">Autopilot driving</p>
+                                    <p id="selfdriving-placement" role="status">Click the road to add an obstacle; right-click an obstacle to remove it.</p>
+                                </footer>
+                            </section>
+                        </div>
+                        <div class="carousel-item bg-white" data-bs-interval="15000" keyboard="false">
                             <canvas id="glcanvas" width="640" height="380" class="d-block w-100"></canvas>
                             <script src="./gl.js"></script>
                             <script>load("wphysics.wasm");</script>
                         </div>
-                        <div class="carousel-item" data-bs-interval="99999999999" keyboard="false">
-                            <canvas id="canvas" width="640" height="480" class="d-block w-100"></canvas>
-                            <script src="./asciirunner.js"></script>
-                            <script>
-                                window.addEventListener("load", async () => {
-                                    await wasm_bindgen("./asciirunner_bg.wasm");
-                                });
-                            </script>
+                        <div class="carousel-item ascii-runner-slide" data-bs-interval="99999999999" keyboard="false">
+                            <template>
+                                <iframe src="./ascii-runner.html" title="ASCII Runner"></iframe>
+                            </template>
                         </div>
                         <div class="carousel-item" keyboard="false">
                             <img src="/assets/images/reflectionWorld2.jpeg" class="d-block w-100" alt="...">
@@ -74,18 +102,17 @@
                         <div class="carousel-item" keyboard="false">
                             <img src="/assets/images/liquidPhysics.gif" class="d-block w-100" alt="...">
                         </div>
-
-                        <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleIndicators"
-                                data-bs-slide="prev">
-                            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-                            <span class="visually-hidden">Previous</span>
-                        </button>
-                        <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleIndicators"
-                                data-bs-slide="next" color="red">
-                            <span class="carousel-control-next-icon" aria-hidden="true"></span>
-                            <span class="visually-hidden">Next</span>
-                        </button>
                     </div>
+                    <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleIndicators"
+                            data-bs-slide="prev">
+                        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                        <span class="visually-hidden">Previous</span>
+                    </button>
+                    <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleIndicators"
+                            data-bs-slide="next" color="red">
+                        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                        <span class="visually-hidden">Next</span>
+                    </button>
                 </div>
                 <button type="button" class="carousel-expand carousel-preview-arrow btn btn-dark" aria-haspopup="dialog"
                         aria-controls="carousel-preview" aria-expanded="false" aria-label="Expand carousel"

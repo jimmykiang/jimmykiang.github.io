@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ASCII Runner</title>
+    <style>
+        html, body {
+            height: 100%;
+            margin: 0;
+        }
+
+        #canvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        #canvas:focus-visible {
+            outline-offset: -2px;
+        }
+
+        #startup-error {
+            margin: 0;
+            padding: 1rem;
+            background: #101525;
+            color: #e7edf6;
+            font: 1rem Arial, Helvetica, sans-serif;
+        }
+    </style>
+</head>
+<body>
+<canvas id="canvas" width="640" height="480" tabindex="0" aria-label="ASCII Runner game">
+    ASCII Runner requires a browser with canvas support.
+</canvas>
+<p id="startup-error" role="alert" hidden>ASCII Runner could not start.</p>
+<script src="./asciirunner.js"></script>
+<script type="module">
+    try {
+        await wasm_bindgen("./asciirunner_bg.wasm");
+    } catch (error) {
+        console.error("ASCII Runner could not start.", error);
+        document.getElementById("canvas")?.remove();
+        document.getElementById("startup-error").hidden = false;
+    }
+</script>
+</body>
+</html>
