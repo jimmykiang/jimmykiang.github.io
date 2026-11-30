@@ -46,8 +46,8 @@
                         <div class="carousel-item active selfdriving-slide" data-bs-interval="15000">
                             <section class="selfdriving-demo" aria-labelledby="selfdriving-title">
                                 <header class="selfdriving-header">
-                                    <h3 id="selfdriving-title">Self Driving!t</h3>
-                                    <span id="selfdriving-stats">Laps: 0 | Last: -- | 0 px/s</span>
+                                    <h3 id="selfdriving-title">Autonomous Driving !</h3>
+                                    <span id="selfdriving-stats">Laps: 0</span>
                                 </header>
                                 <canvas id="selfdriving-canvas" width="900" height="510"
                                         aria-label="Top-down view of the oval circuit" aria-describedby="selfdriving-placement">
@@ -61,13 +61,13 @@
                                         </div>
                                         <fieldset class="selfdriving-mode">
                                             <legend class="visually-hidden">Obstacle behavior</legend>
-                                            <span aria-hidden="true">Obstacles:</span>
-                                            <label><input type="radio" name="selfdriving-mode" value="stop" checked> Stop</label>
-                                            <label><input type="radio" name="selfdriving-mode" value="go-around"> Go Around</label>
+                                            <span aria-hidden="true">Vehicle behaviour:</span>
+                                            <label><input type="radio" name="selfdriving-mode" value="stop" checked> Brake !</label>
+                                            <label><input type="radio" name="selfdriving-mode" value="go-around"> Steer !</label>
                                         </fieldset>
                                     </div>
                                     <p id="selfdriving-status" role="status">Autopilot driving</p>
-                                    <p id="selfdriving-placement" role="status">Click the road to add an obstacle; right-click an obstacle to remove it.</p>
+                                        <p id="selfdriving-placement" role="status">Click on the track to place obstacles... but if the vehicle gets stuck then try removing some !</p>
                                 </footer>
                             </section>
                         </div>
